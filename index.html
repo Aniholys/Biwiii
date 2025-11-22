@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Wife Day 💚</title>
+
+<style>
+:root{
+  --green:#2f7d2f;
+  --bg:#e7f9ec;
+  --card:#ffffffdc;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  font-family: system-ui;
+  overflow-x:hidden;
+  transition:background .6s ease, color .6s ease;
+}
+body.night{
+  background:#000;
+  color:#eee;
+}
+.page{padding:20px;max-width:920px;margin:auto;}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.nav-title{font-size:30px;color:var(--green);font-weight:700;}
+.nav-links a{
+  margin:0 10px;
+  text-decoration:none;
+  color:var(--green);
+  font-weight:600;
+}
+.card{
+  margin-top:20px;
+  padding:20px;
+  border-radius:18px;
+  background:var(--card);
+  box-shadow:0 10px 30px rgba(0,0,0,.09);
+  transition:transform .35s ease;
+}
+.card:hover{
+  transform:rotateX(6deg) rotateY(-6deg) scale(1.02);
+}
+h1,h2{color:var(--green);}
+
+/* buttons */
+.confettiBtn,.themeBtn{
+  margin-top:12px;
+  padding:10px 18px;
+  border:0;
+  border-radius:999px;
+  font-weight:600;
+  background:var(--green);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+  margin-right:10px;
+}
+
+/* secret button */
+.love-secret{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  font-size:34px;
+  cursor:pointer;
+}
+
+/* popup */
+.secret-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#fff;
+  border-radius:18px;
+  padding:24px;
+  max-width:300px;
+  text-align:center;
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+  animation:pop .35s ease;
+  z-index:999999;
+}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.6);}100%{transform:translate(-50%,-50%) scale(1);}}
+
+/* slideshow */
+.slideshow{margin-top:10px;text-align:center;}
+.slideshow img{
+  max-width:100%;
+  max-height:340px;
+  border-radius:14px;
+  border:10px solid rgba(143,209,154,.55);
+  transition:.7s;
+}
+.controls button{margin:10px;padding:8px 16px;border-radius:14px;border:0;background:var(--green);color:#fff;font-weight:600;cursor:pointer;}
+
+/* falling hearts */
+.hearts{
+  pointer-events:none;
+  position:fixed;
+  left:0;top:0;
+  height:100%;width:100%;
+  overflow:hidden;
+  z-index:20;
+}
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation:fall linear forwards;
+}
+@keyframes fall{0%{transform:translateY(-10%);opacity:1;}100%{transform:translateY(120%);opacity:0;}}
+
+/* cursor trail */
+.tap-heart{
+  position:fixed;
+  font-size:18px;
+  pointer-events:none;
+  animation:trail .6s ease-out forwards;
+}
+@keyframes trail{
+  0%{opacity:1;transform:scale(1);}
+  100%{opacity:0;transform:scale(.2) translateY(-10px);}
+}
+
+/* loading overlay */
+.loading-overlay{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:#e7f9ec;
+  z-index:99999;
+  transition:.7s;
+}
+.loading-overlay.hide{opacity:0;visibility:hidden;}
+.loading-heart{font-size:46px;animation:beat 1.2s infinite;}
+@keyframes beat{0%{transform:scale(1);}50%{transform:scale(1.25);}100%{transform:scale(1);}}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(35px);transition:1s cubic-bezier(.17,.67,.26,1);}
+.reveal.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-heart">💚</div>
+  <div class="loading-text">Wait, love is loading...</div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="page">
+  <nav class="nav">
+    <div class="nav-title">Wife Day 💚</div>
+    <div class="nav-links">
+      <a href="#reasons">Reasons</a>
+      <a href="#photos">Photos</a>
+      <a href="#promise">Promise</a>
+    </div>
+  </nav>
+
+  <button class="confettiBtn" id="confettiBtn">Tap for Surprise 🎉</button>
+  <button class="themeBtn" id="themeBtn">Day / Night 🌙</button>
+
+  <section class="card reveal" id="love">
+    <h1>Happy Wife Day</h1>
+    <p>
+      I love you deeply, truly and endlessly. I will stay with you in peace and in chaos,
+      in highs and lows, in laughter and in tears. You are my home, my heart and my
+      favorite person in the world.
+    </p>
+  </section>
+
+  <section class="card reveal" id="reasons">
+    <h2>Why I love you every day</h2>
+    <p>
+      I love your soft heart, your beautiful mind, the kindness in your eyes, the magic in your smile,
+      the fire in your personality and the peace in your presence.
+    </p>
+  </section>
+
+  <section class="card reveal" id="photos">
+    <h2>Slideshow of your beauty</h2>
+    <div class="slideshow">
+      <img id="slideImg" src="images/photo1.jpg">
+      <div class="controls">
+        <button id="prevBtn">Prev</button>
+        <button id="nextBtn">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reveal" id="promise">
+    <h2>My Promise</h2>
+    <p>
+      I will never leave you. I will always choose you, even in storm, silence, distance or fear.
+      You are my forever.
+    </p>
+  </section>
+
+  <div class="love-secret" id="loveSecret">💌</div>
+</div>
+
+<script>
+/* loading */
+window.addEventListener("load",()=>{let o=document.getElementById("loadingOverlay");o.classList.add("hide");setTimeout(()=>o.remove(),800)});
+
+/* reveal on scroll */
+function reveal(){document.querySelectorAll(".reveal").forEach(el=>{let pos=el.getBoundingClientRect().top; if(pos < window.innerHeight*.85) el.classList.add("show")})}
+window.addEventListener("scroll",reveal);window.addEventListener("load",reveal);
+
+/* slideshow */
+const slides=["images/photo1.jpg","images/photo2.jpg","images/photo3.jpg","images/photo4.jpg"];
+let i=0;
+const img=document.getElementById("slideImg");
+document.getElementById("prevBtn").onclick=()=>{i=(i-1+slides.length)%slides.length;img.src=slides[i];}
+document.getElementById("nextBtn").onclick=()=>{i=(i+1)%slides.length;img.src=slides[i];}
+
+/* falling hearts */
+const hearts=document.getElementById("hearts");
+setInterval(()=>{let h=document.createElement("div");h.className="heart";h.innerHTML="💚";h.style.left=Math.random()*100+"%";h.style.fontSize=Math.random()*18+14+"px";let d=Math.random()*4+4;h.style.animationDuration=d+"s";hearts.appendChild(h);setTimeout(()=>h.remove(),(d+1)*1000)},650);
+
+/* cursor heart trail */
+document.addEventListener("mousemove",e=>{let h=document.createElement("div");h.className="tap-heart";h.innerHTML="💚";h.style.left=e.pageX+"px";h.style.top=e.pageY+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),800)});
+document.addEventListener("touchstart",e=>{let t=e.touches[0];let h=document.createElement("div");h.className="tap-heart";h.innerHTML="💚";h.style.left=t.clientX+"px";h.style.top=t.clientY+"px";document.body.appendChild(h);setTimeout(()=>h.remove(),800)});
+
+/* confetti effect */
+document.getElementById("confettiBtn").onclick=()=>{for(let j=0;j<120;j++){let p=document.createElement("div");p.classList.add("tap-heart");p.innerText=Math.random()>.5?"💚":"✨";p.style.left=Math.random()*100+"%";p.style.top="-10px";p.style.animation=`fall ${Math.random()*4+3}s linear forwards`;document.body.appendChild(p);setTimeout(()=>p.remove(),6000)}}
+
+/* theme switch */
+document.getElementById("themeBtn").onclick=()=>document.body.classList.toggle("night");
+
+/* secret popup */
+document.getElementById("loveSecret").onclick=()=>{let box=document.createElement("div");box.className="secret-popup";box.innerHTML=`<h3>My Heart Message 💌</h3>
+<p>You are my home, my peace, my forever.<br><br>
+Thank you for choosing me every day.</p>
+<button onclick="this.parentElement.remove()">Close</button>`;document.body.appendChild(box);}
+</script>
+</body>
+</html>
